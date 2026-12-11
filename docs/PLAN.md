@@ -16,7 +16,7 @@
 Observed 2026-09-02: OAuth app registered (client id `4d2afcd1-…`), Worker `door43-mcp`
 exists with three secrets + `D43_HOST`; secret to be rotated after gate 0 (transcript exposure).
 HUMAN-ONLY: gate 5 listing account; secret rotation after the full build is proven (captain ruling 2026-09-03; `D43_CLIENT_SECRET` transited chat twice).
-Challenge (`oddkit_challenge`, planning) re-run after gate 0 with the spike result.
+Challenge (`oddkit execute{action:challenge}`, planning) re-run after gate 0 with the spike result.
 Validation: external validator reads SPEC boundaries against `tools/list` and one
 transcript of journey 2.
 
@@ -38,7 +38,7 @@ Contracts: `docs/SPEC.md` §v2. Receipt: `docs/DELTA.md`. Done-means are agent-o
 | v2.6 | **Hand-off.** `map-this-release` ends in `body.handoff` = a pre-formed cartographer call. | `execute({recipe:"map-this-release", args:{owner,repo}})` → `body.handoff = {server:"cartographer", url:"https://cartographer.klappy.dev/mcp", tool:"execute", input:{capability:"consult_repo", payload:{zip_url}}, provenance:{sha, ref, observed_at}}`; pasting `input` into cartographer returns a map whose `provenance` is `unpinned` and whose sha matches `handoff.provenance.sha` (recorded in the PR as observed, not assumed); one round-trip through a fresh seat with no memory of this repo. | Otto, Cartographer owner consulted |
 | v2.7 | **Consumer ladder + `my-spend`.** `?consumer=` → `consumer_source: query`; `my-spend` recipe over `telemetry`. | Connect with `/mcp?consumer=probe` → the row for the first call has `consumer_label probe, consumer_source query`; without it, `grant`; `docs({recipe:"my-spend", args:{since:"2026-09-03T00:00:00Z"}})` returns a `telemetry` call that, executed, answers bytes and calls for that label. | Otto |
 | v2.8 | **`mutate` — the fourth tool (T17; captain ruling 2026-09-03).** Registered only under scope `dcs:write`; `destructiveHint:true`; `execute` untouched. | Grant with `dcs:read` only → `tools/list` = 3; grant with `dcs:write` → 4, and `docs()` cites SPEC §`mutate` as the reason; `mutate POST /repos/{o}/{r}/issues body:{…}` → exactly one upstream POST (test asserts) and a 201 envelope; `mutate DELETE /repos/{o}/{r}` → `403`, 0 fetches, HUMAN-ONLY hint; `docs({rung:"map"})` `refused[]` derived from the swagger's operations (test pins it against the fixture); with `confirm_required=true` a `DELETE …/branches/x` → `428` + pre-formed `confirm` call, replay → one fetch, tampered seal → 400; `execute POST` still → 405 naming `mutate`; telemetry row for a `mutate` call carries `path_family` and no path or body (test greps). | Otto; T17 classification = the `refused[]` list, captain names it at taste |
-| v2.x | **House shape (L1).** Not this repo — `docs/DELTA.md` §Proposed L1 items. | Each target URI resolves via `oddkit_get`, and cartographer/oddkit/gitauth each carry a retrofit ticket on the rail. | CoS |
+| v2.x | **House shape (L1).** Not this repo — `docs/DELTA.md` §Proposed L1 items. | Each target URI resolves via `oddkit execute{action:get}`, and cartographer/oddkit/gitauth each carry a retrofit ticket on the rail. | CoS |
 
-Challenge (`oddkit_challenge`, planning) run after the pass; result in `docs/DELTA.md`.
+Challenge (`oddkit execute{action:challenge}`, planning) run after the pass; result in `docs/DELTA.md`.
 Validation: a fresh seat reads SPEC §v2 against this table and cuts the v2.1 ticket without a question (ticket done-means 2).
